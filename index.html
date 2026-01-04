@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Modern Birthday Card - Ba Son Bridge</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;900&amp;family=Noto+Sans:wght@400;500;700;900&amp;family=Dancing+Script:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f4a825",
+                        "background-light": "#fcfaf8",
+                        "background-dark": "#1c160d",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#2a2318",
+                    },
+                    fontFamily: {
+                        "display": ["Be Vietnam Pro", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                        "handwriting": ["Dancing Script", "cursive"],
+                    },
+                    animation: {
+                        'scroll': 'scroll 40s linear infinite',
+                    },
+                    keyframes: {
+                        scroll: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .mask-linear-fade {
+            mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="flex min-h-screen w-full flex-col items-center justify-center bg-background-light dark:bg-background-dark font-display text-[#1c160d] dark:text-[#e8dfce] antialiased overflow-x-hidden p-6 transition-colors duration-200">
+    <!-- Countdown Screen -->
+    <div id="countdown-screen" class="fixed inset-0 z-50 flex items-center justify-center overflow-hidden">
+        <!-- Artistic Vietnamese Landmark Background -->
+        <div class="absolute inset-0">
+            <svg class="w-full h-full" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                    <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" style="stop-color:#1a1f3a;stop-opacity:1" />
+                        <stop offset="50%" style="stop-color:#2d3561;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#4a5d7c;stop-opacity:1" />
+                    </linearGradient>
+                    <linearGradient id="waterGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" style="stop-color:#2a4159;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#1a2a3a;stop-opacity:1" />
+                    </linearGradient>
+                    <filter id="glow">
+                        <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+                        <feMerge>
+                            <feMergeNode in="coloredBlur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+                
+                <!-- Sky -->
+                <rect width="1920" height="700" fill="url(#skyGradient)"/>
+                
+                <!-- Stars -->
+                <circle cx="200" cy="100" r="2" fill="white" opacity="0.8">
+                    <animate attributeName="opacity" values="0.8;0.3;0.8" dur="3s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="400" cy="150" r="1.5" fill="white" opacity="0.6">
+                    <animate attributeName="opacity" values="0.6;0.2;0.6" dur="4s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="800" cy="80" r="2" fill="white" opacity="0.7">
+                    <animate attributeName="opacity" values="0.7;0.3;0.7" dur="3.5s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="1200" cy="120" r="1.5" fill="white" opacity="0.8">
+                    <animate attributeName="opacity" values="0.8;0.4;0.8" dur="2.8s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="1600" cy="90" r="2" fill="white" opacity="0.6">
+                    <animate attributeName="opacity" values="0.6;0.3;0.6" dur="3.2s" repeatCount="indefinite"/>
+                </circle>
+                
+                <!-- Mountains (Halong Bay style) -->
+                <path d="M 0 600 Q 200 450 400 550 T 800 500 T 1200 520 T 1600 480 T 1920 550 L 1920 1080 L 0 1080 Z" 
+                      fill="#1a2533" opacity="0.6"/>
+                <path d="M 0 650 Q 300 500 600 600 T 1200 550 T 1920 600 L 1920 1080 L 0 1080 Z" 
+                      fill="#0f1821" opacity="0.8"/>
+                
+                <!-- Water -->
+                <rect y="700" width="1920" height="380" fill="url(#waterGradient)"/>
+                
+                <!-- Water Reflections -->
+                <ellipse cx="960" cy="900" rx="300" ry="40" fill="white" opacity="0.05">
+                    <animate attributeName="opacity" values="0.05;0.08;0.05" dur="4s" repeatCount="indefinite"/>
+                </ellipse>
+                
+                <!-- Lotus flowers floating -->
+                <g transform="translate(300, 850)">
+                    <circle cx="0" cy="0" r="15" fill="#ffeef8" opacity="0.3"/>
+                    <circle cx="-8" cy="-3" r="8" fill="#ffcce5" opacity="0.4"/>
+                    <circle cx="8" cy="-3" r="8" fill="#ffcce5" opacity="0.4"/>
+                    <circle cx="0" cy="-5" r="8" fill="#ffd9eb" opacity="0.5"/>
+                    <animateTransform attributeName="transform" type="translate" values="300 850;300 855;300 850" dur="5s" repeatCount="indefinite"/>
+                </g>
+                
+                <g transform="translate(1500, 920)">
+                    <circle cx="0" cy="0" r="12" fill="#ffeef8" opacity="0.25"/>
+                    <circle cx="-6" cy="-2" r="6" fill="#ffcce5" opacity="0.35"/>
+                    <circle cx="6" cy="-2" r="6" fill="#ffcce5" opacity="0.35"/>
+                    <animateTransform attributeName="transform" type="translate" values="1500 920;1500 923;1500 920" dur="6s" repeatCount="indefinite"/>
+                </g>
+                
+                <!-- Lanterns -->
+                <g filter="url(#glow)">
+                    <ellipse cx="500" cy="300" rx="20" ry="25" fill="#ff6b6b" opacity="0.4">
+                        <animate attributeName="cy" values="300;280;300" dur="3s" repeatCount="indefinite"/>
+                    </ellipse>
+                    <rect x="490" y="325" width="20" height="5" fill="#8b3a3a" opacity="0.5">
+                        <animate attributeName="y" values="325;305;325" dur="3s" repeatCount="indefinite"/>
+                    </rect>
+                </g>
+                
+                <g filter="url(#glow)">
+                    <ellipse cx="1400" cy="250" rx="20" ry="25" fill="#ffd93d" opacity="0.4">
+                        <animate attributeName="cy" values="250;230;250" dur="4s" repeatCount="indefinite"/>
+                    </ellipse>
+                    <rect x="1390" y="275" width="20" height="5" fill="#8b7523" opacity="0.5">
+                        <animate attributeName="y" values="275;255;275" dur="4s" repeatCount="indefinite"/>
+                    </rect>
+                </g>
+            </svg>
+        </div>
+        
+        <!-- Overlay gradient -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60"></div>
+        
+        <!-- Content -->
+        <div class="relative z-10 text-center px-6 max-w-4xl">
+            <!-- Decorative top element -->
+            <div class="mb-12 flex justify-center">
+                <div class="relative">
+                    <div class="absolute inset-0 blur-2xl opacity-50">
+                        <div class="w-32 h-32 bg-pink-300 rounded-full"></div>
+                    </div>
+                    <svg class="w-32 h-32 relative" viewBox="0 0 100 100">
+                        <path d="M50,30 Q30,10 10,30 Q10,60 50,90 Q90,60 90,30 Q70,10 50,30" 
+                              fill="none" stroke="white" stroke-width="2" opacity="0.6">
+                            <animate attributeName="stroke-dasharray" values="0,300;300,0" dur="3s" repeatCount="indefinite"/>
+                        </path>
+                    </svg>
+                </div>
+            </div>
+            
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-light mb-4 text-white tracking-wider" style="font-family: 'Dancing Script', cursive; text-shadow: 0 4px 20px rgba(0,0,0,0.5)">
+                Một Điều Đặc Biệt
+            </h1>
+            <p class="text-lg sm:text-xl text-white/60 mb-16 font-light tracking-widest">ĐANG ĐƯỢC CHUẨN BỊ</p>
+            
+            <!-- Countdown Timer -->
+            <div class="flex justify-center gap-3 sm:gap-6 mb-16" id="countdown-timer">
+                <div class="flex flex-col items-center group">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-white/5 backdrop-blur-md rounded-3xl transform group-hover:scale-105 transition-all duration-300"></div>
+                        <div class="relative bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl rounded-3xl p-6 sm:p-8 min-w-[90px] sm:min-w-[120px] border border-white/20 shadow-2xl">
+                            <span class="block text-5xl sm:text-6xl font-extralight text-white tracking-wider" id="days">00</span>
+                        </div>
+                    </div>
+                    <span class="text-xs sm:text-sm text-white/50 mt-3 uppercase tracking-[0.3em] font-light">Ngày</span>
+                </div>
+                
+                <div class="flex items-center text-white/30 text-4xl font-extralight pb-8">:</div>
+                
+                <div class="flex flex-col items-center group">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-white/5 backdrop-blur-md rounded-3xl transform group-hover:scale-105 transition-all duration-300"></div>
+                        <div class="relative bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl rounded-3xl p-6 sm:p-8 min-w-[90px] sm:min-w-[120px] border border-white/20 shadow-2xl">
+                            <span class="block text-5xl sm:text-6xl font-extralight text-white tracking-wider" id="hours">00</span>
+                        </div>
+                    </div>
+                    <span class="text-xs sm:text-sm text-white/50 mt-3 uppercase tracking-[0.3em] font-light">Giờ</span>
+                </div>
+                
+                <div class="flex items-center text-white/30 text-4xl font-extralight pb-8">:</div>
+                
+                <div class="flex flex-col items-center group">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-white/5 backdrop-blur-md rounded-3xl transform group-hover:scale-105 transition-all duration-300"></div>
+                        <div class="relative bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl rounded-3xl p-6 sm:p-8 min-w-[90px] sm:min-w-[120px] border border-white/20 shadow-2xl">
+                            <span class="block text-5xl sm:text-6xl font-extralight text-white tracking-wider" id="minutes">00</span>
+                        </div>
+                    </div>
+                    <span class="text-xs sm:text-sm text-white/50 mt-3 uppercase tracking-[0.3em] font-light">Phút</span>
+                </div>
+                
+                <div class="flex items-center text-white/30 text-4xl font-extralight pb-8">:</div>
+                
+                <div class="flex flex-col items-center group">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-white/5 backdrop-blur-md rounded-3xl transform group-hover:scale-105 transition-all duration-300"></div>
+                        <div class="relative bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl rounded-3xl p-6 sm:p-8 min-w-[90px] sm:min-w-[120px] border border-white/20 shadow-2xl">
+                            <span class="block text-5xl sm:text-6xl font-extralight text-white tracking-wider" id="seconds">00</span>
+                        </div>
+                    </div>
+                    <span class="text-xs sm:text-sm text-white/50 mt-3 uppercase tracking-[0.3em] font-light">Giây</span>
+                </div>
+            </div>
+            
+            <!-- Decorative bottom line -->
+            <div class="flex items-center justify-center gap-4 opacity-40">
+                <div class="h-px w-16 bg-gradient-to-r from-transparent to-white"></div>
+                <div class="w-2 h-2 rounded-full bg-white animate-pulse"></div>
+                <div class="w-1.5 h-1.5 rounded-full bg-white animate-pulse" style="animation-delay: 0.3s;"></div>
+                <div class="w-1 h-1 rounded-full bg-white animate-pulse" style="animation-delay: 0.6s;"></div>
+                <div class="h-px w-16 bg-gradient-to-l from-transparent to-white"></div>
+            </div>
+        </div>
+    </div>
+    <div class="w-full max-w-6xl flex flex-col gap-10" id="main-content" style="display: none;">
+        <div class="w-full max-w-6xl flex flex-col gap-10">
+            <div class="group relative w-full bg-surface-light dark:bg-surface-dark rounded-[2rem] shadow-2xl overflow-hidden ring-1 ring-black/5 dark:ring-white/10 transition-all duration-500 hover:shadow-3xl">
+                <div class="grid lg:grid-cols-2 min-h-[550px] lg:min-h-[600px]">
+                    <div class="relative h-[300px] lg:h-full w-full bg-[#E6F4F1] dark:bg-[#1a2529] overflow-hidden">
+                        <div class="absolute inset-0 bg-center bg-cover bg-no-repeat transition-transform duration-[2000ms] group-hover:scale-105" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB9np-yJN5GlnhFNlWXrFlYYbTkv_uxvsuWrjG54iU7tL5yuVcpBiwQ2MCYH5LGQxPHHZcGnHsI1jH7HVoDTxmC6T1oIV8jnj4D9aSHoTYOOtMu_r3ge6Fay-A-lgDcJKmOohJw6HE-Hr3zf8rp-CXGqF2LL3Hxb3gzN9340CIkCcS6SSsbM-w5LHob9PyWr8-XLgtZ9krkEJnJlDL-wbl4tcfBis8yXCx2max0tRPTZwSyrvFHa1Jk3MRM04sce6qplwZgotzbRA8");'>
+                            <div class="absolute inset-0 bg-primary/10 mix-blend-overlay"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                        </div>
+                    </div>
+                    <div class="relative flex flex-col justify-center p-10 sm:p-14 lg:p-16">
+                        <div class="absolute top-10 right-10 opacity-10 dark:opacity-5 animate-pulse">
+                            <!--<span class="material-symbols-outlined text-8xl text-primary">filter_vintage</span>-->
+                        </div>
+                        <div class="relative z-10 flex flex-col gap-8">
+                            <div class="flex items-center gap-2 text-primary">
+
+                            </div>
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.1] tracking-tight text-[#1c160d] dark:text-white" style="font-family: Dancing Script, cursive">
+                                Happy birthday!
+                            </h1>
+                            <div class="space-y-6 max-w-lg">
+                                <p class="text-lg sm:text-xl text-[#1c160d]/70 dark:text-[#e8dfce]/80 leading-relaxed font-body" style="font-family: Dancing Script, cursive">
+                                    Đây có lẽ là lần đầu tiên anh viết thiệp sinh nhật dạng online cho bé 😆, mong rằng em sẽ thích nó. Chúc bé tuổi mới luôn vui vẻ, hạnh phúc và thành công trong cuộc sống. Hy vọng chúng ta sẽ có nhiều kỷ niệm đẹp bên nhau hơn nữa trong tương lai.
+                                </p>
+                                <div class="pt-2">
+                                    <p class="font-handwriting text-3xl text-primary transform -rotate-2 origin-left">
+                                        — Yêu em 🥰
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="w-full flex flex-col gap-6 mt-4">
+                <div class="flex items-center justify-center gap-2 opacity-60">
+                    <span class="h-px w-12 bg-current"></span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#1c160d] dark:text-[#e8dfce]">Hành trình đã qua</span>
+                    <span class="h-px w-12 bg-current"></span>
+                </div>
+                <div class="relative flex overflow-hidden w-full mask-linear-fade py-4">
+                    <div class="flex gap-6 animate-scroll hover:[animation-play-state:paused] w-max">
+                        <div class="w-[280px] aspect-[4/3] rounded-xl overflow-hidden shadow-lg relative group/item cursor-default bg-gray-100 dark:bg-gray-800">
+                            <div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover/item:scale-110" style='background-image: url("9.jpg");'></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover/item:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                                <span class="text-white font-display font-bold text-sm">Sushi</span>
+                            </div>
+                        </div>
+                        <div class="w-[280px] aspect-[4/3] rounded-xl overflow-hidden shadow-lg relative group/item cursor-default bg-gray-100 dark:bg-gray-800">
+                            <div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover/item:scale-110" style='background-image: url("10.jpg");'></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover/item:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                                <span class="text-white font-display font-bold text-sm">Workstation</span>
+                            </div>
+                        </div>
+                        <div class="w-[280px] aspect-[4/3] rounded-xl overflow-hidden shadow-lg relative group/item cursor-default bg-gray-100 dark:bg-gray-800">
+                            <div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover/item:scale-110" style='background-image: url("1.jpg");'></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover/item:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                                <span class="text-white font-display font-bold text-sm">Diamond Plaza</span>
+                            </div>
+                        </div>
+                        <div class="w-[280px] aspect-[4/3] rounded-xl overflow-hidden shadow-lg relative group/item cursor-default bg-gray-100 dark:bg-gray-800">
+                            <div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover/item:scale-110" style='background-image: url("2.jpg");'></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover/item:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                                <span class="text-white font-display font-bold text-sm">CGV</span>
+                            </div>
+                        </div>
+                        <div class="w-[280px] aspect-[4/3] rounded-xl overflow-hidden shadow-lg relative group/item cursor-default bg-gray-100 dark:bg-gray-800">
+                            <div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover/item:scale-110" style='background-image: url("3.jpg");'></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover/item:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                                <span class="text-white font-display font-bold text-sm">Marina Saigon Tower</span>
+                            </div>
+                        </div>
+                        <div class="w-[280px] aspect-[4/3] rounded-xl overflow-hidden shadow-lg relative group/item cursor-default bg-gray-100 dark:bg-gray-800">
+                            <div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover/item:scale-110" style='background-image: url("4.jpeg");'></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover/item:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                                <span class="text-white font-display font-bold text-sm">Nhà thờ Đức Bà</span>
+                            </div>
+                        </div>
+                        <div class="w-[280px] aspect-[4/3] rounded-xl overflow-hidden shadow-lg relative group/item cursor-default bg-gray-100 dark:bg-gray-800">
+                            <div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover/item:scale-110" style='background-image: url("5.png");'></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover/item:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                                <span class="text-white font-display font-bold text-sm">Pizza 4Ps</span>
+                            </div>
+                        </div>
+                        <div class="w-[280px] aspect-[4/3] rounded-xl overflow-hidden shadow-lg relative group/item cursor-default bg-gray-100 dark:bg-gray-800">
+                            <div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover/item:scale-110" style='background-image: url("6.jpg");'></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover/item:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                                <span class="text-white font-display font-bold text-sm">Katinat</span>
+                            </div>
+                        </div>
+                        <div class="w-[280px] aspect-[4/3] rounded-xl overflow-hidden shadow-lg relative group/item cursor-default bg-gray-100 dark:bg-gray-800">
+                            <div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover/item:scale-110" style='background-image: url("7.jpg");'></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover/item:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                                <span class="text-white font-display font-bold text-sm">Galaxy cinema</span>
+                            </div>
+                        </div>
+                        <div class="w-[280px] aspect-[4/3] rounded-xl overflow-hidden shadow-lg relative group/item cursor-default bg-gray-100 dark:bg-gray-800">
+                            <div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover/item:scale-110" style='background-image: url("8.png");'></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover/item:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                                <span class="text-white font-display font-bold text-sm">Bợm sushi</span>
+                            </div>
+                        </div>
+                        <div class="w-[280px] aspect-[4/3] rounded-xl overflow-hidden shadow-lg relative group/item cursor-default bg-gray-100 dark:bg-gray-800">
+                            <div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover/item:scale-110" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB9np-yJN5GlnhFNlWXrFlYYbTkv_uxvsuWrjG54iU7tL5yuVcpBiwQ2MCYH5LGQxPHHZcGnHsI1jH7HVoDTxmC6T1oIV8jnj4D9aSHoTYOOtMu_r3ge6Fay-A-lgDcJKmOohJw6HE-Hr3zf8rp-CXGqF2LL3Hxb3gzN9340CIkCcS6SSsbM-w5LHob9PyWr8-XLgtZ9krkEJnJlDL-wbl4tcfBis8yXCx2max0tRPTZwSyrvFHa1Jk3MRM04sce6qplwZgotzbRA8");'></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover/item:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                                <span class="text-white font-display font-bold text-sm">Cầu Ba Son</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script>
+        // Đặt thời gian đích: 5/1/2026 00:00:00
+        const targetDate = new Date('2026-01-05T00:00:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            // Tính toán thời gian còn lại
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Cập nhật hiển thị
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+
+            // Khi hết thời gian
+            if (distance < 0) {
+                clearInterval(countdownInterval);
+                document.getElementById('countdown-screen').style.display = 'none';
+                document.getElementById('main-content').style.display = 'flex';
+            }
+        }
+
+        // Cập nhật mỗi giây
+        const countdownInterval = setInterval(updateCountdown, 1000);
+
+        // Chạy ngay lần đầu
+        updateCountdown();
+    </script>
+</body>
+</html>
